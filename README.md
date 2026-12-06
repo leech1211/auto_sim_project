@@ -13,7 +13,8 @@ AirSim이 PC에서 버벅여서 Unity로 옮긴 데서 시작했습니다. AirSi
 | Phase | 내용 | 상태 |
 | --- | --- | --- |
 | 0-A | 저장소 정리 (git 추적 대상 정리, 폴더 구조, README) | ✅ |
-| 0-B | Bridge 고도화 (sim_time, 100Hz, Lockstep, 바이너리 이미지) + **WFC 자동 맵 생성** | 🔄 다음 |
+| 0-B | Bridge 고도화 (sim_time, 100Hz, Lockstep, 바이너리 이미지, CSV 로거) | 🔄 다음 |
+| 0-C | **WFC(Wave Function Collapse) 자동 맵 생성** + 웨이포인트 추출 | 📋 |
 | 1 | 경로 생성 + 제어(Pure Pursuit/Stanley) + 차량 캘리브레이션(System Identification) | 📋 |
 | 2 | 가상 ECU & 차량 네트워크 (DBC, CAN, SOME/IP, UDS) | 📋 |
 | 3 | 센서 & 데이터 파이프라인 (Camera, LiDAR, MCAP, OpenCV) | 📋 |
