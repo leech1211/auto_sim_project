@@ -57,8 +57,13 @@ public class VehicleWebSocketServer : MonoBehaviour
 
     public void StartWsServer()
     {
-        listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Any, wsPort);
-        listener.Start();
+        listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, wsPort);
+        try { listener.Start(); }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"[VehicleWsServer] 포트 {wsPort} 시작 실패: {e.Message}");
+            return;
+        }
         listenThread = new Thread(AcceptLoop) { IsBackground = true };
         listenThread.Start();
         Debug.Log($"[VehicleWsServer] WebSocket 서버 시작 — ws://localhost:{wsPort}");
@@ -79,13 +84,25 @@ public class VehicleWebSocketServer : MonoBehaviour
         }
     }
 
-    // VehicleServer 와 동일한 명령 처리 위임
-    public string HandleCommand(string json) =>
-        GetComponent<VehicleServer>()?.HandleCommand(json)
-        ?? $"{{\"ok\":false,\"error\":\"VehicleServer 없음\"}}";
+    // TCP 서버와 같은 명령 처리(SimBridgeHost)로 위임.
+    // ※ 세션 스레드에서 호출되므로 GetComponent 같은 Unity API를 쓰면 안 된다 → static Instance 사용
+    //   (바이너리 payload는 WebSocket 텍스트 프레임으로 보낼 수 없어 JSON만 전달)
+    public string HandleCommand(string json)
+    {
+        var host = SimBridgeHost.Instance;
+        return host != null
+            ? host.HandleCommand(json).Json
+            : "{\"ok\":false,\"error\":\"SimBridgeHost 없음\"}";
+    }
 
     public void EnqueueMain(Action a) { lock (queueLock) mainQueue.Enqueue(a); }
     public void RemoveSession(WsClientSession s) { lock (sessionsLock) sessions.Remove(s); }
+
+    // 씬 재로드(reset_world) 때 새 인스턴스가 같은 포트를 열 수 있도록 파괴 시 포트를 반납
+    void OnDestroy()
+    {
+        try { listener?.Stop(); } catch { }
+    }
 
     void OnApplicationQuit()
     {
