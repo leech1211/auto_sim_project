@@ -1,50 +1,71 @@
-# ── Unity 생성 폴더 ──────────────────────────
-Library/
-Temp/
-Logs/
-obj/
-Build/
-Builds/
+# ═══════════════════════════════════════════════════════════════
+#  Unity 프로젝트 .gitignore
+#  원칙: "Unity가 다시 만들 수 있는 것"은 올리지 않는다.
+#        Assets/ · Packages/ · ProjectSettings/ 세 폴더만 프로젝트의 원본이다.
+# ═══════════════════════════════════════════════════════════════
 
-# ── Unity 솔루션/프로젝트 파일 ───────────────
+# ── Unity 생성 폴더 (캐시 · 임시 · 빌드 결과) ───────────────────
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Unity 에디터가 잠깐 만드는 파일 감시용 임시 파일
+~UnityDirMonSyncFile~*
+*.tmp
+
+# Asset Store 툴이 만드는 폴더
+/[Aa]ssets/AssetStoreTools*
+
+# 크래시 리포트 · 빌드 리포트
+sysinfo.txt
+crashlytics-buildid.txt
+*.apk
+*.aab
+*.unitypackage
+
+# ── IDE가 자동 생성하는 솔루션/프로젝트 파일 ───────────────────
+.vs/
+.idea/
+.vscode/
+.gradle/
+ExportedObj/
+.consulo/
 *.csproj
+*.unityproj
 *.sln
 *.suo
+*.tmp
 *.user
+*.userprefs
 *.pidb
 *.booproj
 *.svd
 *.pdb
 *.mdb
+*.opendb
+*.VC.db
 
-# ── Unity 캐시/메타 예외 ──────────────────────
-# .meta 파일은 Assets 안에서만 추적
-*.meta
-!Assets/**/*.meta
-
-# ── Packages (Package Manager 캐시) ──────────
-Packages/
-
-# ── ProjectSettings (선택적으로 추적 가능) ───
-# 추적하려면 이 줄을 삭제
-ProjectSettings/
-
-# ── UserSettings ─────────────────────────────
-UserSettings/
-
-# ── Python 가상환경 ───────────────────────────
-Assets/PythonClient/venv/
-
-# ── Python 캐시 ──────────────────────────────
+# ── Python ─────────────────────────────────────────────────────
+.venv/
+venv/
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
 
-# ── IDE 설정 ─────────────────────────────────
-.idea/
-.vscode/
+# ── 수집 데이터 / 실험 결과 (용량이 커서 git 대신 별도 보관) ───
+/python/data/
+/python/output/
+*.mcap
+*.bag
 
-# ── OS 파일 ──────────────────────────────────
+# ── OS 파일 ────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+desktop.ini

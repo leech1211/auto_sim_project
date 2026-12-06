@@ -1,0 +1,26 @@
+# 줄바꿈 자동 정규화
+* text=auto
+
+# Unity YAML(씬·프리팹·에셋)은 텍스트로 취급 — 병합 시 diff 가능
+*.unity     text
+*.prefab    text
+*.asset     text
+*.mat       text
+*.meta      text
+*.controller text
+*.anim      text
+
+# 바이너리 파일 — diff/줄바꿈 변환 금지
+*.fbx  binary
+*.FBX  binary
+*.obj  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.tga  binary
+*.psd  binary
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.ttf  binary
+*.otf  binary
