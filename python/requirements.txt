@@ -1,3 +1,5 @@
 numpy>=2.0
+matplotlib>=3.8      # 로그 그래프 (demo_zigzag.py, check_determinism.py)
+pytest>=8.0          # Unity 없이 도는 프로토콜 테스트 (tests/)
 # get_image() 사용 시 필요 (Phase 3 카메라 파이프라인에서 설치)
 # opencv-python>=4.10
